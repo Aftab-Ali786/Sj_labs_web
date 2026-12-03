@@ -1,0 +1,1 @@
+export const roles = ["AI Engineer", "ML Engineer", "Full-Stack Engineer", "AI Agent Engineer", "Data Engineer", "AI Evaluation Specialist", "Product Designer", "AI Researcher", "Business Development", "Operations"];

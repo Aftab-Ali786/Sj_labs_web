@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Design tokens: RGB channels so Tailwind opacity modifiers (bg-ink/90) work. */
+  --ink-rgb: 11 12 16;
+  --ink-2-rgb: 20 22 29;
+  --paper-rgb: 246 246 243;
+  --paper-2-rgb: 236 236 231;
+  --line-rgb: 220 220 213;
+  --line-dark-rgb: 39 43 55;
+  --muted-rgb: 86 91 105;
+  --muted-dark-rgb: 160 166 182;
+  --accent-rgb: 91 78 227;       /* buttons, links on light: 5.9:1 with white */
+  --accent-soft-rgb: 163 156 255; /* accent on dark backgrounds */
+  --ink: rgb(var(--ink-rgb));
+  --paper: rgb(var(--paper-rgb));
+  --accent: rgb(var(--accent-rgb));
+  --accent-soft: rgb(var(--accent-soft-rgb));
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body), system-ui, sans-serif; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.02em; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.on-dark :focus-visible, .bg-ink :focus-visible { outline-color: var(--accent-soft); }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center rounded-md px-6 py-3 text-base font-semibold transition-colors; }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-[#4a3ecb]; }
+  .card { @apply rounded-lg border border-line bg-white p-6; }
+  .card-dark { @apply rounded-lg border border-line-dark bg-ink-2 p-6; }
+  .field { @apply w-full min-h-[48px] rounded-md border border-line bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted; }
+  .field[aria-invalid="true"] { @apply border-red-600; }
+}
+
+/* ── Hero pipeline: one orchestrated moment ── */
+.pipe { --n: 7; }
+.pipe-node { position: relative; }
+.pipe-dot { transition: none; animation: pipe-glow 10.5s linear infinite; animation-delay: calc(var(--i) * 1.5s); }
+@keyframes pipe-glow {
+  0%, 14% { background: var(--accent-soft); border-color: var(--accent-soft); box-shadow: 0 0 0 6px rgba(163,156,255,.18); transform: scale(1.15); }
+  15%, 100% { background: var(--ink); border-color: #4a4f61; box-shadow: none; transform: scale(1); }
+}
+.pipe-line { background: linear-gradient(90deg, #2b2f3d, #2b2f3d); }
+.pipe-runner { animation: pipe-run 10.5s linear infinite; }
+@keyframes pipe-run { from { left: 0%; top: 0%; } to { left: 100%; top: 100%; } }
+.hero-grid {
+  background-image: linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .pipe-dot { background: var(--accent-soft); border-color: var(--accent-soft); }
+}
+
+.btn-ghost { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border-radius: 0.375rem; padding: 0.75rem 1.5rem; font-weight: 600; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); transition: border-color .15s; }
+.btn-ghost:hover { border-color: currentColor; }
